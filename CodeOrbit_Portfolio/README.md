@@ -55,12 +55,6 @@ CodeOrbit_Portfolio/
 
 This project was created to build my online presence, showcase my technical skills, and demonstrate my practical knowledge of web development.
 
-## 📬 Connect With Me
-
-- **GitHub:** [My GitHub Profile](https://github.com/aryankushwaha2651-create)
-- **LinkedIn:** Add your LinkedIn profile link.
-- **Email:** aryankushwaha2651@gmail.com
-
 ---
 
 ⭐ Thank you for visiting my portfolio!
