@@ -1,6 +1,6 @@
 # 🧮 CodeOrbit Calculator
 
-A simple and interactive calculator built using HTML, CSS, and JavaScript. This project performs basic mathematical operations with a clean and user-friendly interface.
+A simple, interactive and dynamic calculator built using **HTML, CSS and JavaScript**. This project performs basic mathematical operations with an easy-to-use interface and keyboard support.
 
 ## 🚀 Features
 
@@ -8,21 +8,22 @@ A simple and interactive calculator built using HTML, CSS, and JavaScript. This 
 - Subtraction (−)
 - Multiplication (×)
 - Division (÷)
-- Modulus (%)
-- Decimal number support
-- Clear (AC) functionality
+- Percentage (%)
+- Decimal number calculations
+- Clear All (AC) functionality
 - Delete (DEL) functionality
-- Real-time operator display
+- Operator symbols displayed on the calculator screen
+- Keyboard input support
 - Error handling for division by zero
-- Simple and responsive user interface
+- Sequential calculations
 
 ## 🛠️ Technologies Used
 
 - HTML5 – Structure
 - CSS3 – Styling and layout
-- JavaScript – Calculator functionality and logic
+- JavaScript – Functionality and calculations
 
-## 📁 Project Structure
+## 📂 Project Structure
 
 ```text
 CodeOrbit_Calculator/
@@ -37,12 +38,24 @@ CodeOrbit_Calculator/
 
 1. Download or clone this repository.
 2. Open the `CodeOrbit_Calculator` folder.
-3. Open `index.html` in your web browser.
+3. Open `index.html` in your browser.
 4. Start performing calculations!
 
-## 🎯 Project Purpose
+## ⌨️ Keyboard Shortcuts
 
-This project was developed to practice JavaScript programming logic, DOM manipulation, event handling, and basic web development skills.
+| Key | Function |
+|---|---|
+| 0–9 | Enter numbers |
+| +, -, *, / | Mathematical operators |
+| . | Decimal point |
+| Enter | Calculate |
+| Backspace | Delete |
+| Escape | Clear |
+| % | Percentage |
+
+## 🎯 Project Objective
+
+The main objective of this project is to improve my understanding of HTML, CSS and JavaScript by developing a functional calculator and practising JavaScript logic, DOM manipulation and event handling.
 
 ## 👨‍💻 Developer
 
@@ -50,15 +63,8 @@ This project was developed to practice JavaScript programming logic, DOM manipul
 
 BCA Student | Aspiring Web Developer
 
-## 📌 Future Improvements
-
-- Keyboard support
-- Calculation history
-- Dark and light mode
-- Advanced mathematical operations
+GitHub: [aryankushwaha2651-create](https://github.com/aryankushwaha2651-create)
 
 ---
 
-⭐ If you like this project, consider giving it a star on GitHub!
-
-**Built with ❤️ using HTML, CSS & JavaScript.**
+⭐ If you find this project useful, consider giving it a star!
