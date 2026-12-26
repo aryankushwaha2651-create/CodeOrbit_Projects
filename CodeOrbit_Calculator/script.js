@@ -1,132 +1,178 @@
 
-// Get the calculator display
+// Get calculator display
 const display = document.getElementById("display");
 
-// Store calculator values
+// Calculator variables
 let firstNumber = null;
 let operator = null;
+let currentInput = "0";
 let waitingForSecondNumber = false;
 
-// Display a number on screen
+// Operator symbols
+function getOperatorSymbol(op) {
+    const symbols = {
+        "+": "+",
+        "-": "−",
+        "*": "×",
+        "/": "÷",
+        "%": "%"
+    };
+
+    return symbols[op];
+}
+
+// Update display
+function updateDisplay() {
+    if (operator !== null) {
+        display.value = `${firstNumber} ${getOperatorSymbol(operator)} ${currentInput}`;
+    } else {
+        display.value = currentInput;
+    }
+}
+
+// Enter numbers
 function appendNumber(number) {
 
-    if (display.value === "Error") {
-        display.value = "0";
+    if (waitingForSecondNumber) {
+        currentInput = number;
+        waitingForSecondNumber = false;
+    } else {
+        currentInput = currentInput === "0"
+            ? number
+            : currentInput + number;
     }
 
-    if (waitingForSecondNumber) {
-        display.value = number;
-        waitingForSecondNumber = false;
-    } 
-    else {
-        if (display.value === "0") {
-            display.value = number;
-        } 
-        else {
-            display.value += number;
-        }
-    }
+    updateDisplay();
 }
 
-// Add decimal point
+// Enter decimal
 function appendDecimal() {
 
-    if (display.value === "Error") {
-        display.value = "0";
+    if (waitingForSecondNumber) {
+        currentInput = "0.";
+        waitingForSecondNumber = false;
+    } else if (!currentInput.includes(".")) {
+        currentInput += ".";
     }
 
-    if (waitingForSecondNumber) {
-        display.value = "0.";
-        waitingForSecondNumber = false;
-    } 
-    else if (!display.value.includes(".")) {
-        display.value += ".";
-    }
+    updateDisplay();
 }
 
-// Select an operator
+// Select operator
 function chooseOperator(selectedOperator) {
 
-    firstNumber = Number(display.value);
-    operator = selectedOperator;
+    if (currentInput === "Error") return;
 
+    if (operator !== null && waitingForSecondNumber) {
+        operator = selectedOperator;
+        updateDisplay();
+        return;
+    }
+
+    if (operator !== null) {
+        calculate();
+    }
+
+    firstNumber = Number(currentInput);
+    operator = selectedOperator;
     waitingForSecondNumber = true;
+
+    updateDisplay();
 }
 
-// Perform calculation
+// Calculate result
 function calculate() {
 
     if (operator === null || waitingForSecondNumber) {
         return;
     }
 
-    const secondNumber = Number(display.value);
+    const secondNumber = Number(currentInput);
     let result;
 
-    // Addition
-    if (operator === "+") {
-        result = firstNumber + secondNumber;
+    switch (operator) {
+
+        case "+":
+            result = firstNumber + secondNumber;
+            break;
+
+        case "-":
+            result = firstNumber - secondNumber;
+            break;
+
+        case "*":
+            result = firstNumber * secondNumber;
+            break;
+
+        case "/":
+            if (secondNumber === 0) {
+                display.value = "Error";
+                resetCalculator();
+                return;
+            }
+            result = firstNumber / secondNumber;
+            break;
+
+        case "%":
+            result = firstNumber % secondNumber;
+            break;
     }
 
-    // Subtraction
-    else if (operator === "-") {
-        result = firstNumber - secondNumber;
-    }
+    currentInput = String(
+        Number(result.toFixed(8))
+    );
 
-    // Multiplication
-    else if (operator === "*") {
-        result = firstNumber * secondNumber;
-    }
-
-    // Division
-    else if (operator === "/") {
-
-        if (secondNumber === 0) {
-            display.value = "Error";
-            firstNumber = null;
-            operator = null;
-            waitingForSecondNumber = true;
-            return;
-        }
-
-        result = firstNumber / secondNumber;
-    }
-
-    // Percentage
-    else if (operator === "%") {
-        result = firstNumber % secondNumber;
-    }
-
-    // Show result
-    display.value = String(Number(result.toFixed(8)));
-
-    // Reset values
     firstNumber = null;
     operator = null;
     waitingForSecondNumber = true;
+
+    display.value = currentInput;
 }
 
 // Clear calculator
 function clearDisplay() {
 
-    display.value = "0";
     firstNumber = null;
     operator = null;
+    currentInput = "0";
     waitingForSecondNumber = false;
+
+    display.value = "0";
+}
+
+// Reset after error
+function resetCalculator() {
+    firstNumber = null;
+    operator = null;
+    currentInput = "0";
+    waitingForSecondNumber = true;
 }
 
 // Delete last digit
 function deleteNumber() {
 
-    if (display.value === "Error" || waitingForSecondNumber) {
-        display.value = "0";
-        waitingForSecondNumber = false;
+    if (currentInput === "Error") {
+        clearDisplay();
         return;
     }
 
-    display.value = display.value.slice(0, -1);
+    if (waitingForSecondNumber) {
+        if (operator !== null) {
+            operator = null;
+            currentInput = String(firstNumber);
+            firstNumber = null;
+        }
 
-    if (display.value === "" || display.value === "-") {
-        display.value = "0";
+        waitingForSecondNumber = false;
+        updateDisplay();
+        return;
     }
+
+    currentInput = currentInput.slice(0, -1);
+
+    if (currentInput === "" || currentInput === "-") {
+        currentInput = "0";
+    }
+
+    updateDisplay();
 }
